@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pausa Activa - Juegos Rápidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MENÚ PRINCIPAL -->
+    <div id="menu" class="screen active">
+        <div class="container">
+            <h1 class="title">⚡ Pausa Activa</h1>
+            <p class="subtitle">Elige un juego para relajarte</p>
+            
+            <div class="game-buttons">
+                <button class="btn btn-trivia" onclick="startTrivia()">
+                    <span class="emoji">🧠</span>
+                    <span class="text">Trivia Rápida</span>
+                </button>
+                <button class="btn btn-memory" onclick="startMemory()">
+                    <span class="emoji">🎴</span>
+                    <span class="text">Memoria</span>
+                </button>
+                <button class="btn btn-reflejos" onclick="startReflejos()">
+                    <span class="emoji">⚡</span>
+                    <span class="text">Reflejos</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRIVIA RÁPIDA -->
+    <div id="trivia-screen" class="screen">
+        <div class="container">
+            <div class="header">
+                <button class="btn-back" onclick="backToMenu()">← Atrás</button>
+                <div class="stats">
+                    <span class="score">Puntuación: <strong id="trivia-score">0</strong></span>
+                    <span class="timer">Tiempo: <strong id="trivia-timer">30s</strong></span>
+                </div>
+            </div>
+
+            <div id="trivia-game" class="game-content">
+                <h2 id="question" class="question"></h2>
+                <div id="options" class="options"></div>
+            </div>
+
+            <div id="trivia-end" class="end-screen hidden">
+                <h2>¡Fin del juego!</h2>
+                <p class="final-score">Puntuación final: <strong id="final-trivia-score">0</strong></p>
+                <button class="btn btn-primary" onclick="startTrivia()">Jugar de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEMORIA -->
+    <div id="memory-screen" class="screen">
+        <div class="container">
+            <div class="header">
+                <button class="btn-back" onclick="backToMenu()">← Atrás</button>
+                <div class="stats">
+                    <span class="moves">Movimientos: <strong id="memory-moves">0</strong></span>
+                    <span class="timer">Tiempo: <strong id="memory-timer">0s</strong></span>
+                </div>
+            </div>
+
+            <div id="memory-game" class="game-content">
+                <div class="memory-grid" id="memory-grid"></div>
+            </div>
+
+            <div id="memory-end" class="end-screen hidden">
+                <h2>¡Completado!</h2>
+                <p class="final-score">Movimientos: <strong id="final-memory-moves">0</strong></p>
+                <p class="final-score">Tiempo: <strong id="final-memory-time">0s</strong></p>
+                <button class="btn btn-primary" onclick="startMemory()">Jugar de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REFLEJOS -->
+    <div id="reflejos-screen" class="screen">
+        <div class="container">
+            <div class="header">
+                <button class="btn-back" onclick="backToMenu()">← Atrás</button>
+                <div class="stats">
+                    <span class="score">Aciertos: <strong id="reflejos-score">0</strong></span>
+                    <span class="timer">Tiempo: <strong id="reflejos-timer">30s</strong></span>
+                </div>
+            </div>
+
+            <div id="reflejos-game" class="game-content">
+                <p class="instruction" id="instruction">Haz clic en los cuadrados rojos 🎯</p>
+                <div class="reflejos-grid" id="reflejos-grid"></div>
+                <p class="combo" id="combo">¡Preparado!</p>
+            </div>
+
+            <div id="reflejos-end" class="end-screen hidden">
+                <h2>¡Tiempo!</h2>
+                <p class="final-score">Aciertos: <strong id="final-reflejos-score">0</strong></p>
+                <button class="btn btn-primary" onclick="startReflejos()">Jugar de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/trivia.js"></script>
+    <script src="js/memory.js"></script>
+    <script src="js/reflejos.js"></script>
+</body>
+</html>
